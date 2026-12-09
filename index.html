@@ -835,7 +835,7 @@ function walkGame(){
     return[mp[i][0]+(mp[i+1][0]-mp[i][0])*k,mp[i][1]+(mp[i+1][1]-mp[i][1])*k]}d-=segL[i]}return mp[mp.length-1]}
 
   const S={x:0,off:0,v:0,moving:true},P={x:16,y:py(16),f:1,st:'trot',sp:null,busy:0,go:0,moving:false};
-  let peeN=0,stains=[],coached=false,strikes=0,offT=0,rec=0,poop=null,msgK='start',msgT=300,end=0,sq=null,dust=[];
+  let ten=0,snap=0,yk={x:0,y:0},peeN=0,stains=[],coached=false,strikes=0,offT=0,rec=0,poop=null,msgK='start',msgT=300,end=0,sq=null,dust=[];
   const flash=(k,n=100)=>{msgK=k;msgT=n};
   const sy=()=>py(S.x)+S.off,W_=()=>U().walk;
   const bags=()=>spots.filter(s=>s.got).length;
@@ -844,12 +844,13 @@ function walkGame(){
     if(strikes>=3){strikes=0;rec=0;const cp=CPS.filter(c=>c<=S.x).pop();S.x=cp;S.off=0;poop=null;sq=null;
       for(const s of spots)if(s.x>cp)s.done=false;P.x=S.x+16;P.y=py(P.x);flash('reset',170)}
     else flash('snow',120)}
-  function sofiaW(x,y,t){const img=SPR.S[S.moving?((t>>3)&1):0];x=Math.round(x);y=Math.round(y);ell(x,y,5,1,'#00000040');g.drawImage(img,x-6,y-img.height)}
-  function pongoW(x,y,t){const busy=P.st==='busy',img=busy?SPR.P[(t>>2)&1]:SPR.P[P.moving?((t>>3)&1):0],w=img.width;
-    x=Math.round(x);y=Math.round(y);const px=x-(w>>1),y0=y-img.height+(busy?((t>>1)&1):0);ell(x,y,9,1,'#00000040');
+  function sofiaW(x,y,t){const pull=P.st==='go'?ten:0,img=SPR.S[S.moving?((t>>3)&1):pull>0.6?((t>>2)&1):0];
+    x=Math.round(x+Math.sign(P.x-S.x)*pull*1.6);y=Math.round(y);ell(x,y,5,1,'#00000040');g.drawImage(img,x-6,y-img.height)}
+  function pongoW(x,y,t){const busy=P.st==='busy',strain=P.st==='go'?ten:0,img=busy?SPR.P[(t>>2)&1]:strain>0.5?SPR.P[(t>>1)&1]:SPR.P[P.moving?((t>>3)&1):0],w=img.width;
+    const jit=strain>0.5?((t>>1)&1):0;x=Math.round(x+yk.x+P.f*jit);y=Math.round(y+yk.y);g.save();const px=x-(w>>1),y0=y-img.height+(busy?((t>>1)&1):0)-(strain>0.5?((t>>2)&1):0);ell(x,y,9,1,'#00000040');
     const ph=busy?2:P.st==='go'?((t>>2)&1):P.moving?0:((t>>4)&1);
     g.save();if(P.f<0){g.translate(px+w,0);g.scale(-1,1)}else g.translate(px,0);g.drawImage(img,0,y0);
-    TAILS[ph].forEach(([dx,dy],i)=>{R(dx-1,y0+dy,1,1,'#5e6079');R(dx,y0+dy-1,1,1,'#5e6079');R(dx,y0+dy,1,1,i===3?'#17121d':'#f1eee8')});g.restore()}
+    TAILS[ph].forEach(([dx,dy],i)=>{R(dx-1,y0+dy,1,1,'#5e6079');R(dx,y0+dy-1,1,1,'#5e6079');R(dx,y0+dy,1,1,i===3?'#17121d':'#f1eee8')});g.restore();g.restore()}
   function sofiaTop(x,y,t){x=Math.round(x);y=Math.round(y);const ph=S.moving?((t>>3)&1):0;
     ell(x,y+5,4,1,'#00000040');
     R(x+(ph?2:-4),y-3,3,2,'#f1eee8');R(x+(ph?-4:2),y+2,3,2,'#f1eee8');
@@ -872,7 +873,7 @@ function walkGame(){
     hud:()=>'',
     get msg(){if(Math.abs(S.off)>HW&&!rec)return W_().off;if(msgT>0){if(msgK==='pee'){const L=W_().pee;return L[Math.min(peeN-1,L.length-1)].replace('{N}',peeN)}return W_()[msgK]}
       return poop?(coached?KEYNAME()+' · '+W_().pick:W_().pickFirst.replace('{KEY}',KEYNAME())):''},
-    text:()=>'',_s:()=>({S,P,poop,HW,LEASH,sq,py,LEN,peeN,strikes,spots}),
+    text:()=>'',_s:()=>({S,P,poop,HW,LEASH,sq,py,LEN,peeN,strikes,spots,ten,snap}),
     down(){if(!poop)return;coached=true;poop.s.got=true;poop=null;flash('picked',80)},up(){},
     update(t){if(msgT>0)msgT--;
       if(end>0){if(--end===0){walkResult={bags:bags(),tot:TREES,pee:peeN};
@@ -895,6 +896,11 @@ function walkGame(){
       const lx=P.x-S.x,ly=P.y-sy(),ld=Math.hypot(lx,ly);
       if(ld>LEASH){P.x=S.x+lx/ld*LEASH;P.y=sy()+ly/ld*LEASH;
         if(P.st==='go'&&!rec)S.v+=ly/ld*(sq?(sq.dog?0.13:0.12):0.1)}
+      {const tn=P.st==='go'&&!rec?Math.max(0,Math.min(1,(ld-(LEASH-3))/3)):0;
+        if(tn>0.8&&ten<0.4&&!snap){snap=16;tone(85,0,0.07,0.07,'triangle');const k=Math.max(ld,1);yk.x=-lx/k*2.5;yk.y=-ly/k*2.5;
+          for(let i=0;i<5;i++)dust.push({x:S.x+(Math.random()*8-4),y:sy()+(Math.random()*4-1),l:18})}
+        ten+=(tn-ten)*0.35;if(snap>0)snap--;yk.x*=0.8;yk.y*=0.8;
+        if(ten>0.6&&t%5===0){dust.push({x:P.x-P.f*7+(Math.random()*4-2),y:P.y+Math.random()*2,l:14});if(t%10===0)dust.push({x:S.x+(Math.random()*6-3),y:sy()+1,l:12})}}
       if(sq&&sq.dog&&!sq.flee&&P.st==='go'&&t%28===0)tone(150+Math.random()*30,0,0.09,0.05,'square');
       if(P.st==='go'&&!sq&&Math.hypot(sp.x-P.x,sp.y-P.y)<4){P.st='busy';const pe=sp.k==='pee'||sp.k==='post';P.busy=sp.k==='tree'?90:pe?55:40;if(pe){peeN++;msgK='pee';msgT=110}}
       if(P.st==='go'&&!sq&&P.go>240){drop();flash('gaveup')}
@@ -948,8 +954,12 @@ function walkGame(){
         ell(rx,ry+1,k,1,'#e8c94a')}
       if(P.y<oy){pongoW(P.x-cam,P.y,t);sofiaW(ox,oy,t)}else{sofiaW(ox,oy,t);pongoW(P.x-cam,P.y,t)}
       if(P.st==='busy'&&P.sp&&(P.sp.k==='pee'||P.sp.k==='post')){const rx=Math.round(P.x-cam-P.f*7),ry=Math.round(P.y);for(let k=0;k<5;k++)if(((t>>1)+k)%2)R(rx-P.f*(k>>1),ry-5+k,1,1,'#ffd23a')}
-      {const hx=ox+(P.x>=S.x?4:-4),hy=oy-8,cx=P.x-cam+P.f*3,cy=P.y-10,dd=Math.hypot(cx-hx,cy-hy),sag=Math.max(0,LEASH-dd)/3;
-        let px=hx,pyy=hy;for(let i=1;i<=10;i++){const k=i/10,x=hx+(cx-hx)*k,y=hy+(cy-hy)*k+Math.sin(k*Math.PI)*sag;line(px,pyy,x,y,'#c8303a');px=x;pyy=y}}
+      {const pl=P.st==='go'?ten:0,hx=ox+(P.x>=S.x?4:-4)+Math.sign(P.x-S.x)*pl*1.6,hy=oy-8,cx=P.x-cam+P.f*3+yk.x,cy=P.y-10+yk.y,dd=Math.hypot(cx-hx,cy-hy),sag=Math.max(0,LEASH-dd)/3*(1-pl);
+        const nx=-(cy-hy)/(dd||1),ny=(cx-hx)/(dd||1),col=pl>0.6?((t>>1)&1?'#ff5a66':'#e8404e'):'#c8303a';
+        let px=hx,pyy=hy;for(let i=1;i<=10;i++){const k=i/10,vb=Math.sin(k*Math.PI)*Math.sin(t*1.3)*pl*1.3,
+          x=hx+(cx-hx)*k+nx*vb,y=hy+(cy-hy)*k+Math.sin(k*Math.PI)*sag+ny*vb;line(px,pyy,x,y,col);if(pl>0.6)line(px,pyy+1,x,y+1,'#8a1a22');px=x;pyy=y}
+        if(snap>3){const c2=snap&2?'#ffd77a':'#ff9a2a',o=snap>9?0:1;for(const [ax,ay,bx,by] of [[-3,-3,-6,-7],[3,-3,6,-7],[0,-4,0,-9]]){
+          line(cx+ax*(1+o*0.3),cy+ay*(1+o*0.3)+1,cx+bx,cy+by+1,'#160f22');line(cx+ax*(1+o*0.3),cy+ay*(1+o*0.3),cx+bx,cy+by,c2)}}}
       if(P.st==='go'&&sq&&sq.dog&&!sq.flee){if((t%28)<14){const x=Math.round(P.x-cam)-7,y=Math.round(P.y)-27;R(x-1,y-1,tw('WUFF')+2,7,'#f4ecdc');txt('WUFF',x,y,'#160f22')}}
       else if(P.st==='go'&&(t>>3)&1){const x=Math.round(P.x-cam),y=Math.round(P.y)-24;R(x,y,1,3,'#ffd77a');R(x,y+4,1,1,'#ffd77a')}
       // fuori strada: barra che si svuota sopra Sofia
