@@ -372,7 +372,8 @@ const SHIFT=6;
 const W=256,H=144,GROUND=118,WORLD=1440;
 const $=id=>document.getElementById(id);
 const stage=$('stage'),cv=$('c'),g=cv.getContext('2d');
-cv.width=W;cv.height=H;
+const SS=4;cv.width=W*SS;cv.height=H*SS;g.setTransform(SS,0,0,SS,0,0);g.imageSmoothingEnabled=false;
+const Q=v=>Math.round(v*SS)/SS;
 function fit(){let s=Math.min(innerWidth/W,innerHeight/H);if(s>=3)s=Math.floor(s);
   stage.style.width=W*s+'px';stage.style.height=H*s+'px';cv.style.width=W*s+'px';cv.style.height=H*s+'px';
   stage.style.setProperty('--s',s)}
@@ -976,11 +977,15 @@ function walkGame(){
       if(poop&&S.x>poop.x+60){poop=null;flash('missed',120)}
       if(S.x>=LEN&&!end&&P.st==='trot'){end=80;poop=null;flash('home',80)}
     },
-    draw(t){if(camX==null)camStep(1);const cX=Math.round(camX),cY=Math.round(camY);
-      R(0,0,W,H,'#a3b1cf');g.drawImage(ground,cX-gx0,cY-gy0,W,H,0,0,W,H);
+    draw(t){if(camX==null)camStep(1);
+      // scorrimento fluido: la telecamera si sposta di 1/4 di pixel (canvas x4); il mondo è disegnato a pixel interi e poi traslato
+      const cX=Math.floor(camX),cY=Math.floor(camY),fx=Q(camX-cX),fy=Q(camY-cY);
+      R(0,0,W,H,'#a3b1cf');g.save();g.translate(-fx,-fy);g.drawImage(ground,cX-gx0,cY-gy0,W+1,H+1,0,0,W+1,H+1);
       const SC=(u,v)=>{const q=TW(u,v);return[Math.round(q[0])-cX,Math.round(q[1])-cY]};
-      // chi si muove: arrotondato una volta sola rispetto alla telecamera (altrimenti trema di 1 px)
-      const SM=(u,v)=>{const q=TW(u,v);return[Math.round(q[0]-camX),Math.round(q[1]-camY)]};
+      // chi si muove: posizione continua; AT lo disegna a pixel interi spostato della parte frazionaria
+      const SM=(u,v)=>{const q=TW(u,v);return[q[0]-cX,q[1]-cY]};
+      const AT=(x,y,fn)=>{const ix=Math.floor(x),iy=Math.floor(y);g.save();g.translate(Q(x-ix),Q(y-iy));fn(ix,iy);g.restore()};
+      const RQ=(x,y,c)=>{g.fillStyle=c;g.fillRect(Q(x),Q(y),1,1)},LQ=(x0,y0,x1,y1,c)=>{const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));for(let i=0;i<=n;i++)RQ(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,c)};
       const on=(x,y,m=60)=>x>-m&&x<W+m&&y>-m&&y<H+m+30,Z=[];
       // --- vista 3/4: prima il terreno piatto, poi tutto ciò che ha altezza ordinato per profondità (y del piede) ---
       for(const o of deco){const bx=Math.round(o.wx)-cX,by=Math.round(o.wy)-cY;if(!on(bx,by))continue;
@@ -1000,31 +1005,32 @@ function walkGame(){
         else if(s.deco==='lamp')Z.push([by,()=>lamp34(x,by)]);
         else if(s.deco==='hydrant')Z.push([by,()=>hydrant34(x,by)])}
       const [ox,oy]=SM(S.x,sy()),[qx,qy]=SM(P.x,P.y);dbg={ox,oy,qx,qy,snap,ten,st:P.st,yk:Math.hypot(yk.x,yk.y)};
-      if(sq&&!sq.dog){const [x,y]=SM(sq.x,sq.y),j=(t>>2)&1;Z.push([y,()=>{ell(x,y,3,1,'#00000030');
-        R(x-1,y-3-j,4,3,'#a0602a');R(x+2,y-5-j,2,2,'#a0602a');R(x+3,y-5-j,1,1,'#160f22');R(x-3,y-7-j,2,5,'#c47a3a');R(x-4,y-8-j,2,2,'#c47a3a');R(x,y-1,1,1,'#7a4a20');R(x+2,y-1,1,1,'#7a4a20')}])}
-      if(sq&&sq.dog){const [dxs,dys]=SM(sq.x,sq.y),img=SPR.BD[sq.flee?((t>>2)&1):0],w=img.width,f=sq.flee?1:(qx<dxs?-1:1),x=Math.round(dxs-w/2),y=dys-img.height;
-        Z.push([dys,()=>{ell(dxs,dys,9,1,'#00000040');g.save();if(f<0){g.translate(x+w,0);g.scale(-1,1)}else g.translate(x,0);g.drawImage(img,0,y);g.restore()}])}
+      if(sq&&!sq.dog){const [x0,y0]=SM(sq.x,sq.y),j=(t>>2)&1;Z.push([y0,()=>AT(x0,y0,(x,y)=>{ell(x,y,3,1,'#00000030');
+        R(x-1,y-3-j,4,3,'#a0602a');R(x+2,y-5-j,2,2,'#a0602a');R(x+3,y-5-j,1,1,'#160f22');R(x-3,y-7-j,2,5,'#c47a3a');R(x-4,y-8-j,2,2,'#c47a3a');R(x,y-1,1,1,'#7a4a20');R(x+2,y-1,1,1,'#7a4a20')})])}
+      if(sq&&sq.dog){const [d0,e0]=SM(sq.x,sq.y),img=SPR.BD[sq.flee?((t>>2)&1):0],w=img.width,f=sq.flee?1:(qx<d0?-1:1);
+        Z.push([e0,()=>AT(d0,e0,(dxs,dys)=>{const x=dxs-(w>>1),y=dys-img.height;ell(dxs,dys,9,1,'#00000040');g.save();if(f<0){g.translate(x+w,0);g.scale(-1,1)}else g.translate(x,0);g.drawImage(img,0,y);g.restore()})])}
       const peeing=P.st==='busy'&&P.sp&&(P.sp.k==='pee'||P.sp.k==='post'),[rx,ry]=SM(P.x-7,P.y);
-      if(peeing){const k=Math.min(3,1+((55-P.busy)/14|0));ell(rx,ry+1,k,1,'#e8c94a')}
+      if(peeing){const k=Math.min(3,1+((55-P.busy)/14|0));AT(rx,ry,(x,y)=>ell(x,y+1,k,1,'#e8c94a'))}
       const pl=P.st==='go'?ten:0,lean=pl>0.6&&Math.abs(qx-ox)>4?Math.sign(qx-ox):0;
-      Z.push([oy,()=>sofiaW(ox+lean,oy,t)]);Z.push([qy+0.5,()=>pongoW(qx,qy,t)]);
+      Z.push([oy,()=>AT(ox+lean,oy,(x,y)=>sofiaW(x,y,t))]);Z.push([qy+0.5,()=>AT(qx,qy,(x,y)=>pongoW(x,y,t))]);
       Z.sort((a,b)=>a[0]-b[0]);for(const z of Z)z[1]();
-      for(const d of dust){const [x,y]=SM(d.x,d.y);R(x,y,1,1,'#f4f7ff')}
-      if(peeing)for(let k=0;k<5;k++)if(((t>>3)+k)%2)R(rx-pf*(k>>1),ry-5+k,1,1,'#ffd23a');
-      {const hx=ox+lean+Math.max(-1,Math.min(1,(qx-ox)/8))*4,hy=oy-8,cx=qx+pf*3+yk.x,cy=qy-10+yk.y,dd=Math.hypot(cx-hx,cy-hy),sag=Math.max(0,LEASH-dd)/3*(1-pl);
+      for(const d of dust){const [x,y]=SM(d.x,d.y);RQ(Math.floor(x),Math.floor(y),'#f4f7ff')}
+      if(peeing)AT(rx,ry,(x,y)=>{for(let k=0;k<5;k++)if(((t>>3)+k)%2)R(x-pf*(k>>1),y-5+k,1,1,'#ffd23a')});
+      {const hx=Math.floor(ox)+lean+Math.max(-1,Math.min(1,(qx-ox)/8))*4+(ox-Math.floor(ox)),hy=oy-8,cx=qx+pf*3+Math.round(yk.x),cy=qy-10+Math.round(yk.y),dd=Math.hypot(cx-hx,cy-hy),sag=Math.max(0,LEASH-dd)/3*(1-pl);
         const nx=-(cy-hy)/(dd||1),ny=(cx-hx)/(dd||1),col=pl>0.6?'#e8404e':'#c8303a';
         let px=hx,pyy=hy;for(let i=1;i<=10;i++){const k=i/10,vb=0,
-          x=hx+(cx-hx)*k+nx*vb,y=hy+(cy-hy)*k+Math.sin(k*Math.PI)*sag+ny*vb;line(px,pyy,x,y,col);if(pl>0.6)line(px,pyy+1,x,y+1,'#8a1a22');px=x;pyy=y}
+          x=hx+(cx-hx)*k+nx*vb,y=hy+(cy-hy)*k+Math.sin(k*Math.PI)*sag+ny*vb;LQ(px,pyy,x,y,col);if(pl>0.6)LQ(px,pyy+1,x,y+1,'#8a1a22');px=x;pyy=y}
         if(snap>3){const c2=snap&2?'#ffd77a':'#ff9a2a',o=snap>9?0:1;for(const [ax,ay,bx,by] of [[-3,-3,-6,-7],[3,-3,6,-7],[0,-4,0,-9]]){
           line(cx+ax*(1+o*0.3),cy+ay*(1+o*0.3)+1,cx+bx,cy+by+1,'#160f22');line(cx+ax*(1+o*0.3),cy+ay*(1+o*0.3),cx+bx,cy+by,c2)}}}
-      if(P.st==='go'&&sq&&sq.dog&&!sq.flee){if((t%28)<14){const x=qx-7,y=qy-27;R(x-1,y-1,tw('WUFF')+2,7,'#f4ecdc');txt('WUFF',x,y,'#160f22')}}
-      else if(P.st==='go'&&(t>>3)&1){R(qx,qy-24,1,3,'#ffd77a');R(qx,qy-20,1,1,'#ffd77a')}
+      AT(qx,qy,(qx,qy)=>{if(P.st==='go'&&sq&&sq.dog&&!sq.flee){if((t%28)<14){const x=qx-7,y=qy-27;R(x-1,y-1,tw('WUFF')+2,7,'#f4ecdc');txt('WUFF',x,y,'#160f22')}}
+      else if(P.st==='go'&&(t>>3)&1){R(qx,qy-24,1,3,'#ffd77a');R(qx,qy-20,1,1,'#ffd77a')}});
       // fuori strada: barra che si svuota sopra Sofia
-      if(offT>0&&!rec){const bx=ox-8,by=oy-36,k=Math.min(1,offT/50);
-        R(bx-1,by-1,18,4,'#160f22');R(bx,by,16,2,'#4a3040');R(bx,by,Math.round(16*k),2,(t>>2)&1?'#ff5a5a':'#c8303a')}
+      if(offT>0&&!rec)AT(ox,oy,(ox,oy)=>{const bx=ox-8,by=oy-36,k=Math.min(1,offT/50);
+        R(bx-1,by-1,18,4,'#160f22');R(bx,by,16,2,'#4a3040');R(bx,by,Math.round(16*k),2,(t>>2)&1?'#ff5a5a':'#c8303a')});
       // sacchetto da raccogliere: freccia che rimbalza
       if(poop){const [x,yb]=SC(poop.x,poop.y),y=yb-12+((t>>3)&1);ICON(['xxx','.x.'],x-1,y+5,'#ffd77a');ICON(BAG,x-2,y-2,'#3fa34d');
         const kn=KEYNAME().toUpperCase(),kw=tw(kn)+4;R(x-(kw>>1)-1,y-12,kw+2,9,'#160f22');R(x-(kw>>1),y-11,kw,7,'#f4ecdc');txt(kn,x-(kw>>1)+2,y-10,'#160f22')}
+      g.restore();
       // minimappa: cartina di carta, tratto fatto in rosa, casa = partenza e arrivo
       const mx=W-MW-7,my=16,f=Math.min(1,S.x/LEN);
       R(mx-3,my-3,MW+6,MH+6,'#160f22');R(mx-2,my-2,MW+4,MH+4,'#f4ecdc');R(mx-2,my+MH+1,MW+4,1,'#d8ccb4');
@@ -1305,7 +1311,8 @@ function draw(){
 }
 // passo fisso a 60/s: stessa velocità su schermi a 60, 120 o 165 Hz
 const STEP=1000/60;let last=performance.now(),acc=0;
-function loop(now){acc+=Math.min(250,now-last);last=now;while(acc>=STEP){update();acc-=STEP}draw();requestAnimationFrame(loop)}
+function loop(now){let d=Math.min(250,now-last);last=now;for(const m of [STEP/2,STEP,STEP*2])if(Math.abs(d-m)<1.5){d=m;break}
+  acc+=d;while(acc>=STEP-0.01){update();acc-=STEP}draw();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script>
 </body>
