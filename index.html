@@ -142,7 +142,7 @@
   <div id="mn" class="px box panel" hidden></div>
   <div id="tut" class="px box panel" hidden></div>
   <div id="gtap" class="px"></div>
-  <div id="xm" class="px" hidden><h1>Merry Christmas</h1><p id="xm_p"></p><div id="xm_love"></div><canvas id="xm_kiss" width="13" height="11"></canvas>
+  <div id="xm" class="px" hidden><h1>Merry Christmas</h1><p id="xm_p"></p><div id="xm_love"></div><canvas id="xm_kiss" width="39" height="33"></canvas>
     <div id="xm_btns"><button class="bt gold" id="xm_go" hidden></button><button class="bt" id="xm_home"></button></div></div>
   <div id="title" class="px" hidden>
     <h1 id="t_h1"></h1><p id="t_sub"></p>
@@ -1038,7 +1038,10 @@ function walkGame(){
 let xmNext=false,xmTok=0;
 // il "Ti amo" arriva sullo schermo e lascia un cuore pixel
 {const c=$('xm_kiss').getContext('2d');['..xxx...xxx..','.xxxxx.xxxxx.','xxxxxxxxxxxxx','xxxxxxxxxxxxx','xxxxxxxxxxxxx','.xxxxxxxxxxx.','..xxxxxxxxx..','...xxxxxxx...','....xxxxx....','.....xxx.....','......x......'].forEach((r,y)=>{
-  for(let x=0;x<r.length;x++)if(r[x]==='x'){c.fillStyle=(y>=1&&y<=3&&x>=1&&x<=3&&!(y===1&&x===1))?'#ffb3c4':(x+y>=13||y>=7)?'#b81a3c':'#e2264a';c.fillRect(x,y,1,1)}})}
+  for(let x=0;x<r.length;x++)if(r[x]==='x'){c.fillStyle=(y>=1&&y<=3&&x>=1&&x<=3&&!(y===1&&x===1))?'#ffb3c4':(x+y>=13||y>=7)?'#b81a3c':'#e2264a';c.fillRect(x*3,y*3,3,3)}});
+  // scritta dentro il cuore (font pixel 3x5, ombra scura per leggerla)
+  const word='PUTA',wx=(39-(word.length*4-1))/2|0,wy=10;
+  for(const [col,dy] of [['#7a0f26',1],['#fff4d6',0]]){c.fillStyle=col;let x=wx;for(const ch of word){const f=FONT[ch];for(let i=0;i<15;i++)if(f[i]==='1')c.fillRect(x+i%3,wy+dy+(i/3|0),1,1);x+=4}}}
 function smack(){tone(392,0,0.09,0.07,'sine');tone(523,0.08,0.09,0.07,'sine');tone(784,0.16,0.22,0.06,'sine');burst(W/2,96,30,'#ff5a8a')}
 function showXmas(next){mini=null;queue=[];cur=null;for(const id of ['pz','rv','mn','dlg','title','hud'])$(id).hidden=true;
   xmNext=!!next;$('xm_go').textContent=U().ch2go;$('xm_go').hidden=!xmNext;
