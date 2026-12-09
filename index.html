@@ -838,8 +838,11 @@ function walkGame(){
   {let j=0;for(let u=0;u<=LEN;u++){const m=u/KM;while(j<PATH.cl.length-2&&PATH.cl[j+1]<m)j++;
     const f=(m-PATH.cl[j])/((PATH.cl[j+1]-PATH.cl[j])||1),a=PATH.dense[j],b=PATH.dense[j+1];PX[u]=(a[0]+(b[0]-a[0])*f)*KM;PY[u]=(a[1]+(b[1]-a[1])*f)*KM}}
   const VU=PATH.vidx.map(i=>Math.round(PATH.cl[i]*KM));
-  function tan(u){const c=Math.round(Math.max(0,Math.min(LEN,u))),a=Math.max(0,c-5),b=Math.min(LEN,c+5),dx=PX[b]-PX[a],dy=PY[b]-PY[a],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]}
-  function TW(u,v){const c=Math.max(0,Math.min(LEN,u)),i=Math.round(c),[tx,ty]=tan(c),e=u-c,o=v-88;return[PX[i]+tx*e-ty*o,PY[i]+ty*e+tx*o]}
+  // tutto interpolato in modo continuo: leggere PX/PY a pixel interi faceva tremare i personaggi
+  function tan0(c){const a=Math.max(0,c-5),b=Math.min(LEN,c+5),dx=PX[b]-PX[a],dy=PY[b]-PY[a],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]}
+  function tan(u){const c=Math.max(0,Math.min(LEN,u)),i=Math.min(LEN-1,Math.floor(c)),f=c-i,A=tan0(i),B=tan0(i+1),x=A[0]+(B[0]-A[0])*f,y=A[1]+(B[1]-A[1])*f,l=Math.hypot(x,y)||1;return[x/l,y/l]}
+  function TW(u,v){const c=Math.max(0,Math.min(LEN,u)),i=Math.min(LEN-1,Math.floor(c)),f=c-i,[tx,ty]=tan(c),e=u-c,o=v-88;
+    return[PX[i]+(PX[i+1]-PX[i])*f+tx*e-ty*o,PY[i]+(PY[i+1]-PY[i])*f+ty*e+tx*o]}
   const nearRoad=(x,y,r)=>{for(let u=0;u<=LEN;u+=3){const dx=PX[u]-x,dy=PY[u]-y;if(dx*dx+dy*dy<r*r)return true}return false};
   for(let i=deco.length-1;i>=0;i--){const o=deco[i],[wx,wy]=TW(o.x,o.y);o.wx=wx;o.wy=wy;if(nearRoad(wx,wy,o.house?HW+32:HW+12))deco.splice(i,1)}
   {const [hx,hy]=TW(-4,88+HW+30);for(let i=deco.length-1;i>=0;i--)if(Math.hypot(deco[i].wx-hx,deco[i].wy-hy)<52)deco.splice(i,1)}
@@ -855,7 +858,7 @@ function walkGame(){
     for(let u=0;u<=LEN;u++)disc(PX[u],PY[u],HW+1,'#9a96ae');
     for(let u=0;u<=LEN;u++)disc(PX[u],PY[u],HW,(u>>3)&1?'#7a7590':'#827d98');
     for(let u=0;u<=LEN;u+=8){const [a,b]=TW(u,88-HW),[d,e]=TW(u,88+HW),n=Math.ceil(Math.hypot(d-a,e-b));for(let k=0;k<=n;k++)r(Math.round(a+(d-a)*k/n),Math.round(b+(e-b)*k/n),1,1,'#6a6680')}}
-  let camX=null,camY=0,sf=1,pf=1,ppx=null;
+  let camX=null,camY=0,sf=1,pf=1,ppx=null,dbg=null;
   function camStep(k){const [wx,wy]=TW(S.x,sy()),[a,b]=tan(S.x),cx=wx+a*34-W/2,cy=wy+b*22-H/2-8;
     if(camX==null||k>=1){camX=cx;camY=cy}else{camX+=(cx-camX)*k;camY+=(cy-camY)*k}
     if(Math.abs(a)>0.3)sf=Math.sign(a);
@@ -928,7 +931,7 @@ function walkGame(){
     hud:()=>'',
     get msg(){if(Math.abs(S.off)>HW&&!rec)return W_().off;if(msgT>0){if(msgK==='pee'){const L=W_().pee;return L[Math.min(peeN-1,L.length-1)].replace('{N}',peeN)}return W_()[msgK]}
       return poop?(coached?KEYNAME()+' · '+W_().pick:W_().pickFirst.replace('{KEY}',KEYNAME())):''},
-    text:()=>'',_s:()=>({S,P,poop,HW,LEASH,sq,py,LEN,peeN,strikes,spots,ten,snap,VU,pf:()=>pf,cam:()=>[camX,camY]}),
+    text:()=>'',_s:()=>({S,P,poop,HW,LEASH,sq,py,LEN,peeN,strikes,spots,ten,snap,VU,pf:()=>pf,cam:()=>[camX,camY],dbg:()=>dbg}),
     down(){if(!poop)return;coached=true;poop.s.got=true;poop=null;flash('picked',80)},up(){},
     update(t){if(msgT>0)msgT--;camStep(0.07);
       if(end>0){if(--end===0){walkResult={bags:bags(),tot:TREES,pee:peeN};
@@ -976,6 +979,8 @@ function walkGame(){
     draw(t){if(camX==null)camStep(1);const cX=Math.round(camX),cY=Math.round(camY);
       R(0,0,W,H,'#a3b1cf');g.drawImage(ground,cX-gx0,cY-gy0,W,H,0,0,W,H);
       const SC=(u,v)=>{const q=TW(u,v);return[Math.round(q[0])-cX,Math.round(q[1])-cY]};
+      // chi si muove: arrotondato una volta sola rispetto alla telecamera (altrimenti trema di 1 px)
+      const SM=(u,v)=>{const q=TW(u,v);return[Math.round(q[0]-camX),Math.round(q[1]-camY)]};
       const on=(x,y,m=60)=>x>-m&&x<W+m&&y>-m&&y<H+m+30,Z=[];
       // --- vista 3/4: prima il terreno piatto, poi tutto ciò che ha altezza ordinato per profondità (y del piede) ---
       for(const o of deco){const bx=Math.round(o.wx)-cX,by=Math.round(o.wy)-cY;if(!on(bx,by))continue;
@@ -994,17 +999,17 @@ function walkGame(){
         if(s.k==='tree')Z.push([by,()=>tree34(x,by,11,false)]);
         else if(s.deco==='lamp')Z.push([by,()=>lamp34(x,by)]);
         else if(s.deco==='hydrant')Z.push([by,()=>hydrant34(x,by)])}
-      const [ox,oy]=SC(S.x,sy()),[qx,qy]=SC(P.x,P.y);
-      if(sq&&!sq.dog){const [x,y]=SC(sq.x,sq.y),j=(t>>2)&1;Z.push([y,()=>{ell(x,y,3,1,'#00000030');
+      const [ox,oy]=SM(S.x,sy()),[qx,qy]=SM(P.x,P.y);dbg={ox,oy,qx,qy};
+      if(sq&&!sq.dog){const [x,y]=SM(sq.x,sq.y),j=(t>>2)&1;Z.push([y,()=>{ell(x,y,3,1,'#00000030');
         R(x-1,y-3-j,4,3,'#a0602a');R(x+2,y-5-j,2,2,'#a0602a');R(x+3,y-5-j,1,1,'#160f22');R(x-3,y-7-j,2,5,'#c47a3a');R(x-4,y-8-j,2,2,'#c47a3a');R(x,y-1,1,1,'#7a4a20');R(x+2,y-1,1,1,'#7a4a20')}])}
-      if(sq&&sq.dog){const [dxs,dys]=SC(sq.x,sq.y),img=SPR.BD[sq.flee?((t>>2)&1):0],w=img.width,f=sq.flee?1:(qx<dxs?-1:1),x=Math.round(dxs-w/2),y=dys-img.height;
+      if(sq&&sq.dog){const [dxs,dys]=SM(sq.x,sq.y),img=SPR.BD[sq.flee?((t>>2)&1):0],w=img.width,f=sq.flee?1:(qx<dxs?-1:1),x=Math.round(dxs-w/2),y=dys-img.height;
         Z.push([dys,()=>{ell(dxs,dys,9,1,'#00000040');g.save();if(f<0){g.translate(x+w,0);g.scale(-1,1)}else g.translate(x,0);g.drawImage(img,0,y);g.restore()}])}
-      const peeing=P.st==='busy'&&P.sp&&(P.sp.k==='pee'||P.sp.k==='post'),[rx,ry]=SC(P.x-7,P.y);
+      const peeing=P.st==='busy'&&P.sp&&(P.sp.k==='pee'||P.sp.k==='post'),[rx,ry]=SM(P.x-7,P.y);
       if(peeing){const k=Math.min(3,1+((55-P.busy)/14|0));ell(rx,ry+1,k,1,'#e8c94a')}
       const pl=P.st==='go'?ten:0,lean=Math.max(-1,Math.min(1,(qx-ox)/LEASH))*pl*1.6;
       Z.push([oy,()=>sofiaW(ox+lean,oy,t)]);Z.push([qy+0.5,()=>pongoW(qx,qy,t)]);
       Z.sort((a,b)=>a[0]-b[0]);for(const z of Z)z[1]();
-      for(const d of dust){const [x,y]=SC(d.x,d.y);R(x,y,1,1,'#f4f7ff')}
+      for(const d of dust){const [x,y]=SM(d.x,d.y);R(x,y,1,1,'#f4f7ff')}
       if(peeing)for(let k=0;k<5;k++)if(((t>>1)+k)%2)R(rx-pf*(k>>1),ry-5+k,1,1,'#ffd23a');
       {const hx=ox+lean+Math.max(-1,Math.min(1,(qx-ox)/8))*4,hy=oy-8,cx=qx+pf*3+yk.x,cy=qy-10+yk.y,dd=Math.hypot(cx-hx,cy-hy),sag=Math.max(0,LEASH-dd)/3*(1-pl);
         const nx=-(cy-hy)/(dd||1),ny=(cx-hx)/(dd||1),col=pl>0.6?((t>>1)&1?'#ff5a66':'#e8404e'):'#c8303a';
@@ -1089,7 +1094,7 @@ function runCourse(i){const c=C(i),toPuzzle=c.direct?()=>{active=i;solved()}:()=
 // ---------- menu: inizio / pausa / lingua / sviluppatore ----------
 function applyLang(){const u=U();document.documentElement.lang=lang;document.title=u.title;
   $('t_h1').textContent=u.title;$('t_sub').textContent=u.sub;$('t_lang').textContent=u.lang;
-  $('t_play').textContent=started?u.cont:u.play;$('t_ch2').textContent=u.ch2go;$('t_ch2').hidden=started&&progress<4;$('t_restart').textContent=u.restart;
+  $('t_play').textContent=started?u.cont:u.play;$('t_ch2').textContent=u.ch2go;$('t_ch2').hidden=started&&progress<4;$('t_restart').textContent=u.home;
   $('pzok').textContent=u.try;$('pzback').textContent=u.back;$('pzconf').textContent=u.confirm;$('pzin').placeholder=u.answer;
   $('rot').textContent=u.rotate;$('gtap').textContent=u.open;
   document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));hud()}
@@ -1118,7 +1123,7 @@ if(DEV){$('t_dev').hidden=false;for(const [lbl,i,p] of DEVJUMPS){const b=el('but
 $('xm_go').onclick=startWalk;
 $('xm_home').onclick=()=>{sessionStorage.setItem('ds-home','1');location.reload()};
 $('t_ch2').onclick=()=>{$('title').hidden=true;$('title').classList.remove('reveal');$('hud').hidden=false;started=true;
-  mini=null;dogDone=null;queue=[];cur=null;onDone=null;for(const id of ['pz','rv','mn','dlg'])$(id).hidden=true;startWalk()};$('t_play').onclick=closeMenu;$('t_restart').onclick=()=>location.reload();
+  mini=null;dogDone=null;queue=[];cur=null;onDone=null;for(const id of ['pz','rv','mn','dlg'])$(id).hidden=true;startWalk()};$('t_play').onclick=closeMenu;const goHome=()=>{sessionStorage.setItem('ds-home','1');location.reload()};$('t_restart').onclick=goHome;
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 $('pb').addEventListener('pointerdown',e=>{e.stopPropagation();openMenu()});
 applyLang();
