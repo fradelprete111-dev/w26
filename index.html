@@ -160,12 +160,12 @@ it:{
       over:'Trabocca! Tazza persa.',low:'Troppo poco. Tazza rifiutata.',high:'Troppo piena. Tazza rifiutata.'},
     maroni:{hud:'Sacchetti',start:'Tocca le castagne quando si aprono, dorate.',perfect:'Perfetta! Un verso.',all:'Quattro versi!',
       raw:'Ancora cruda. Buttata.',burnt:'Bruciata!'},
-    walk:{hud:'Verso casa',bags:'Sacchetti',start:'▲ ▼ per restare sul marciapiede. Pongo tira.',smell:'Pongo ha sentito qualcosa...',
+    walk:{hud:'Verso casa',bags:'Sacchetti',start:'Frecce per restare sul marciapiede. Pongo tira.',smell:'Pongo ha sentito qualcosa...',
       squirrel:'Uno scoiattolo! Tieni duro!',blackdog:'Un cane nero. Pongo abbaia. Nessuno sa perché.',off:'Fuori strada!',snow:'Neve fino alle caviglie. Di nuovo sul marciapiede.',
       reset:'Pongo ha vinto lui. Si riparte dall\'ultimo angolo.',pick:'raccogli',picked:'Raccolta. Brava cittadina.',
       missed:'Lasciata lì. Un vicino ti guarda male.',gaveup:'Pongo rinuncia. Offeso.',home:'Casa!',pee:['Pipì.','Altra pipì.','Di nuovo pipì?!','Pongo segna tutto il quartiere.','Ma quanta ne ha?','Pipì numero {N}. Record.'],
       pickFirst:'Pongo ha lasciato un ricordino! {KEY} per raccoglierlo.',tutT:'Come si porta a spasso Pongo',go:'Andiamo!',
-      tut:['Tieni Sofia sul marciapiede con ▲ ▼. Troppo nella neve = un cuore in meno.',
+      tut:['Tieni Sofia sul marciapiede con le frecce. Troppo nella neve = un cuore in meno.',
         'Pongo tira verso alberi, scoiattoli e cani neri: tieni duro, spingi dall\'altra parte.',
         'Dopo l\'albero compare il sacchetto verde: premi {KEY} subito per raccogliere il ricordino!']}},
   cipher:'BRINDISI',scramble:'ROCGINS',
@@ -225,12 +225,12 @@ en:{
       over:'It overflows! Mug lost.',low:'Too little. Mug rejected.',high:'Too full. Mug rejected.'},
     maroni:{hud:'Bags',start:'Tap the chestnuts when they open up, golden.',perfect:'Perfect! A verse.',all:'Four verses!',
       raw:'Still raw. Thrown away.',burnt:'Burnt!'},
-    walk:{hud:'Home',bags:'Bags',start:'▲ ▼ to stay on the pavement. Pongo pulls.',smell:'Pongo smelled something...',
+    walk:{hud:'Home',bags:'Bags',start:'Arrows to stay on the pavement. Pongo pulls.',smell:'Pongo smelled something...',
       squirrel:'A squirrel! Hold on!',blackdog:'A black dog. Pongo barks. Nobody knows why.',off:'Off the path!',snow:'Ankle-deep in snow. Back on the pavement.',
       reset:'Pongo wins. Back to the last corner.',pick:'pick up',picked:'Picked up. Good citizen.',
       missed:'Left behind. A neighbour glares at you.',gaveup:'Pongo gives up. Offended.',home:'Home!',pee:['Pee.','More pee.','Pee again?!','Pongo is marking the whole neighbourhood.','How much does he have?','Pee number {N}. A record.'],
       pickFirst:'Pongo left a little present! {KEY} to pick it up.',tutT:'How to walk Pongo',go:'Let\'s go!',
-      tut:['Keep Sofia on the pavement with ▲ ▼. Too long in the snow = one heart lost.',
+      tut:['Keep Sofia on the pavement with the arrows. Too long in the snow = one heart lost.',
         'Pongo pulls towards trees, squirrels and black dogs: hold on, push the other way.',
         'After a tree a green bag appears: press {KEY} right away to pick up the present!']}},
   cipher:'CHEERS',scramble:'RSAEUTER',
@@ -290,12 +290,12 @@ es:{
       over:'¡Se desborda! Taza perdida.',low:'Demasiado poco. Taza rechazada.',high:'Demasiado llena. Taza rechazada.'},
     maroni:{hud:'Cucuruchos',start:'Toca las castañas cuando se abran, doradas.',perfect:'¡Perfecta! Un verso.',all:'¡Cuatro versos!',
       raw:'Todavía cruda. A la basura.',burnt:'¡Quemada!'},
-    walk:{hud:'A casa',bags:'Bolsas',start:'▲ ▼ para seguir en la acera. Pongo tira.',smell:'Pongo ha olido algo...',
+    walk:{hud:'A casa',bags:'Bolsas',start:'Flechas para seguir en la acera. Pongo tira.',smell:'Pongo ha olido algo...',
       squirrel:'¡Una ardilla! ¡Aguanta!',blackdog:'Un perro negro. Pongo ladra. Nadie sabe por qué.',off:'¡Fuera del camino!',snow:'Nieve hasta los tobillos. De vuelta a la acera.',
       reset:'Gana Pongo. Desde la última esquina.',pick:'recoger',picked:'Recogida. Buena ciudadana.',
       missed:'Ahí se queda. Un vecino te mira mal.',gaveup:'Pongo se rinde. Ofendido.',home:'¡En casa!',pee:['Pis.','Más pis.','¿¡Otra vez pis!?','Pongo marca todo el barrio.','¿Pero cuánto tiene?','Pis número {N}. Récord.'],
       pickFirst:'¡Pongo ha dejado un regalito! {KEY} para recogerlo.',tutT:'Cómo pasear a Pongo',go:'¡Vamos!',
-      tut:['Mantén a Sofia en la acera con ▲ ▼. Demasiado en la nieve = un corazón menos.',
+      tut:['Mantén a Sofia en la acera con las flechas. Demasiado en la nieve = un corazón menos.',
         'Pongo tira hacia árboles, ardillas y perros negros: aguanta, empuja al otro lado.',
         'Después del árbol aparece la bolsa verde: ¡pulsa {KEY} enseguida para recoger el regalito!']}},
   cipher:'BRINDIS',scramble:'ROSTEO',
@@ -781,14 +781,14 @@ const STREETS=[];
 let walkResult={bags:0,tot:0};
 function walkGame(){
   const HW=13,LEASH=30,WALK=0.62;
-  const py=x=>88+14*Math.sin(x/230)+7*Math.sin(x/83+1.3);
+  const py=x=>88; // logica 'srotolata': u = cammino, v = 88 + spostamento laterale (destra di Sofia = +)
   // posti: albero = bisogni (poi raccogli), palo = annusa e basta, scoiattolo / cane nero = strattone da reggere
   // (Pongo abbaia ai cani neri. Nessuno sa perché.)
   const KINDS=['tree','post','squirrel','tree','blackdog','tree','post','squirrel','tree','blackdog','tree','post','tree'];
   const LUNGE=k=>k==='squirrel'||k==='blackdog';
   seed=31;const spots=[];let sx=300;
   for(const k of KINDS){let side=rnd()>0.5?1:-1;
-    if(LUNGE(k))side=py(sx)<88?1:-1;else if(py(sx)+side*48<24||py(sx)+side*48>H-2)side=-side;
+    if(LUNGE(k)){}else if(py(sx)+side*48<24||py(sx)+side*48>H-2)side=-side;
     const o=LUNGE(k)?48:HW+LEASH-6;
     spots.push({k,x:sx,side,y:py(sx)+side*o,done:false,got:false,deco:k==='post'?(rnd()>0.5?'lamp':'hydrant'):null});
     sx+=250+Math.floor(rnd()*60)}
@@ -807,6 +807,44 @@ function walkGame(){
   const cars=[];seed=57;
   for(let x=180;x<LEN-60;x+=150+Math.floor(rnd()*160)){const side=rnd()>0.5?1:-1,c=['#c8303a','#2a4fa0','#e8e4dc','#3a3646','#2f8a4a'][Math.floor(rnd()*5)];
     if(spots.some(s=>Math.abs(s.x-x)<40))continue;cars.push({x,y:py(x)+side*(HW+11),c})}
+  // --- percorso vero ad anello: ROUTE (metri) -> strada in pixel con angoli arrotondati ---
+  const PATH=(()=>{const R0=12,pts=ROUTE.map(([x,y])=>[x,-y]),dense=[],vidx=[0];
+    const push=(x,y)=>{const l=dense[dense.length-1];if(!l||Math.hypot(x-l[0],y-l[1])>0.05)dense.push([x,y])};
+    const seg=(a,b)=>{const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/0.25));for(let i=0;i<=n;i++)push(a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)};
+    let cur=pts[0];
+    for(let i=1;i<pts.length-1;i++){const q=pts[i],a=pts[i-1],b=pts[i+1],d1=[q[0]-a[0],q[1]-a[1]],d2=[b[0]-q[0],b[1]-q[1]],l1=Math.hypot(d1[0],d1[1]),l2=Math.hypot(d2[0],d2[1]);
+      const u1=[d1[0]/l1,d1[1]/l1],u2=[d2[0]/l2,d2[1]/l2],an=Math.acos(Math.max(-1,Math.min(1,u1[0]*u2[0]+u1[1]*u2[1]))),tl=Math.min(R0*Math.tan(an/2),l1*0.45,l2*0.45);
+      const A=[q[0]-u1[0]*tl,q[1]-u1[1]*tl],B=[q[0]+u2[0]*tl,q[1]+u2[1]*tl];seg(cur,A);
+      const n=Math.max(4,Math.ceil(tl*2/0.25));for(let k=1;k<=n;k++){const f=k/n,o=1-f;push(o*o*A[0]+2*o*f*q[0]+f*f*B[0],o*o*A[1]+2*o*f*q[1]+f*f*B[1])}
+      vidx.push(dense.length-1-(n>>1));cur=B}
+    seg(cur,pts[pts.length-1]);vidx.push(dense.length-1);
+    const cl=[0];for(let i=1;i<dense.length;i++)cl.push(cl[i-1]+Math.hypot(dense[i][0]-dense[i-1][0],dense[i][1]-dense[i-1][1]));
+    return{dense,cl,vidx,Lm:cl[cl.length-1]}})();
+  const KM=LEN/PATH.Lm,PX=new Float32Array(LEN+1),PY=new Float32Array(LEN+1);
+  {let j=0;for(let u=0;u<=LEN;u++){const m=u/KM;while(j<PATH.cl.length-2&&PATH.cl[j+1]<m)j++;
+    const f=(m-PATH.cl[j])/((PATH.cl[j+1]-PATH.cl[j])||1),a=PATH.dense[j],b=PATH.dense[j+1];PX[u]=(a[0]+(b[0]-a[0])*f)*KM;PY[u]=(a[1]+(b[1]-a[1])*f)*KM}}
+  const VU=PATH.vidx.map(i=>Math.round(PATH.cl[i]*KM));
+  function tan(u){const c=Math.round(Math.max(0,Math.min(LEN,u))),a=Math.max(0,c-5),b=Math.min(LEN,c+5),dx=PX[b]-PX[a],dy=PY[b]-PY[a],l=Math.hypot(dx,dy)||1;return[dx/l,dy/l]}
+  function TW(u,v){const c=Math.max(0,Math.min(LEN,u)),i=Math.round(c),[tx,ty]=tan(c),e=u-c,o=v-88;return[PX[i]+tx*e-ty*o,PY[i]+ty*e+tx*o]}
+  const nearRoad=(x,y,r)=>{for(let u=0;u<=LEN;u+=3){const dx=PX[u]-x,dy=PY[u]-y;if(dx*dx+dy*dy<r*r)return true}return false};
+  for(let i=deco.length-1;i>=0;i--){const o=deco[i],[wx,wy]=TW(o.x,o.y);o.wx=wx;o.wy=wy;if(nearRoad(wx,wy,o.house?HW+32:HW+12))deco.splice(i,1)}
+  {const [hx,hy]=TW(-4,88+HW+30);for(let i=deco.length-1;i>=0;i--)if(Math.hypot(deco[i].wx-hx,deco[i].wy-hy)<52)deco.splice(i,1)}
+  for(let i=cars.length-1;i>=0;i--){const c=cars[i],[wx,wy]=TW(c.x,c.y);c.wx=wx;c.wy=wy;if(nearRoad(wx,wy,HW+9)||deco.some(o=>Math.hypot(o.wx-wx,o.wy-wy)<20))cars.splice(i,1)}
+  // terreno pre-disegnato una volta: neve + strada con bordo e piastrelle
+  let gx0=1e9,gy0=1e9,gx1=-1e9,gy1=-1e9;for(let u=0;u<=LEN;u+=4){gx0=Math.min(gx0,PX[u]);gy0=Math.min(gy0,PY[u]);gx1=Math.max(gx1,PX[u]);gy1=Math.max(gy1,PY[u])}
+  gx0=Math.floor(gx0-240);gy0=Math.floor(gy0-240);const GW=Math.ceil(gx1+240-gx0),GH=Math.ceil(gy1+240-gy0);
+  const ground=document.createElement('canvas');ground.width=GW;ground.height=GH;
+  {const c=ground.getContext('2d'),r=(x,y,w,h,col)=>R(x-gx0,y-gy0,w,h,col,c),disc=(x,y,rr,col)=>{for(let dy=-rr;dy<=rr;dy++){const w=Math.round(rr*Math.sqrt(1-dy*dy/(rr*rr)));r(Math.round(x)-w,Math.round(y)+dy,2*w+1,1,col)}};
+    c.fillStyle='#a3b1cf';c.fillRect(0,0,GW,GH);seed=91;
+    for(let i=0;i<GW*GH/55;i++){const x=gx0+rnd()*GW,y=gy0+rnd()*GH;r(x,y,1,1,rnd()<0.6?'#bcc8e0':'#8e9dbf')}
+    for(let u=0;u<=LEN;u++)disc(PX[u],PY[u],HW+3,'#5a566e');
+    for(let u=0;u<=LEN;u++)disc(PX[u],PY[u],HW+1,'#9a96ae');
+    for(let u=0;u<=LEN;u++)disc(PX[u],PY[u],HW,(u>>3)&1?'#7a7590':'#827d98');
+    for(let u=0;u<=LEN;u+=8){const [a,b]=TW(u,88-HW),[d,e]=TW(u,88+HW),n=Math.ceil(Math.hypot(d-a,e-b));for(let k=0;k<=n;k++)r(Math.round(a+(d-a)*k/n),Math.round(b+(e-b)*k/n),1,1,'#6a6680')}}
+  let camX=null,camY=0,sf=1,pf=1,ppx=null;
+  function camStep(k){const [wx,wy]=TW(S.x,sy()),[a,b]=tan(S.x),cx=wx+a*34-W/2,cy=wy+b*22-H/2-8;
+    if(camX==null||k>=1){camX=cx;camY=cy}else{camX+=(cx-camX)*k;camY+=(cy-camY)*k}
+    if(Math.abs(a)>0.25)sf=Math.sign(a);const pw=TW(P.x,P.y)[0];if(ppx!=null&&Math.abs(pw-ppx)>0.15)pf=Math.sign(pw-ppx);ppx=pw}
   // minimappa: percorso normalizzato in un riquadro 32x30 (cartina di carta)
   const MW=32,MH=30,xs=ROUTE.map(p=>p[0]),ys=ROUTE.map(p=>p[1]);
   const x0=Math.min(...xs),y1=Math.max(...ys),sc=Math.min(MW/(Math.max(...xs)-x0||1),MH/(y1-Math.min(...ys)||1));
@@ -815,7 +853,7 @@ function walkGame(){
   const cum=[0];for(const l of segL)cum.push(cum[cum.length-1]+l);
   const arrows=LEFTS.map(i=>Math.round(cum[i]/totL*LEN));
   const palmX=Math.round(cum[6]/totL*LEN)+40;
-  const signs=STREETS.map(([i,n])=>({x:Math.max(40,Math.round(cum[i]/totL*LEN)),n}));
+  const signs=STREETS.map(([i,n])=>({x:Math.max(30,VU[i]+(i?-18:0)),n}));
   function plaque(x,y,n){x=Math.round(x);y=Math.round(y);const w=tw(n)+4;
     R(x+(w>>1),y+8,1,9,'#3a3646');R(x+1,y+1,w+2,9,'#00000040');R(x-1,y-1,w+2,9,'#eef3fb');R(x,y,w,7,'#2a4fa0');txt(n,x+2,y+1,'#f4f7ff')}
   const ICON=(rows,x,y,c)=>rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='x')R(x+i,y+j,1,1,c)});
@@ -836,11 +874,12 @@ function walkGame(){
       for(const s of spots)if(s.x>cp)s.done=false;P.x=S.x+16;P.y=py(P.x);flash('reset',170)}
     else flash('snow',120)}
   function sofiaW(x,y,t){const pull=P.st==='go'?ten:0,img=SPR.S[S.moving?((t>>3)&1):pull>0.6?((t>>2)&1):0];
-    x=Math.round(x+Math.sign(P.x-S.x)*pull*1.6);y=Math.round(y);ell(x,y,5,1,'#00000040');g.drawImage(img,x-6,y-img.height)}
+    x=Math.round(x);y=Math.round(y);ell(x,y,5,1,'#00000040');
+    if(sf<0){g.save();g.translate(x,0);g.scale(-1,1);g.drawImage(img,-6,y-img.height);g.restore()}else g.drawImage(img,x-6,y-img.height)}
   function pongoW(x,y,t){const busy=P.st==='busy',strain=P.st==='go'?ten:0,img=busy?SPR.P[(t>>2)&1]:strain>0.5?SPR.P[(t>>1)&1]:SPR.P[P.moving?((t>>3)&1):0],w=img.width;
-    const jit=strain>0.5?((t>>1)&1):0;x=Math.round(x+yk.x+P.f*jit);y=Math.round(y+yk.y);g.save();const px=x-(w>>1),y0=y-img.height+(busy?((t>>1)&1):0)-(strain>0.5?((t>>2)&1):0);ell(x,y,9,1,'#00000040');
+    const jit=strain>0.5?((t>>1)&1):0;x=Math.round(x+yk.x+pf*jit);y=Math.round(y+yk.y);g.save();const px=x-(w>>1),y0=y-img.height+(busy?((t>>1)&1):0)-(strain>0.5?((t>>2)&1):0);ell(x,y,9,1,'#00000040');
     const ph=busy?2:P.st==='go'?((t>>2)&1):P.moving?0:((t>>4)&1);
-    g.save();if(P.f<0){g.translate(px+w,0);g.scale(-1,1)}else g.translate(px,0);g.drawImage(img,0,y0);
+    g.save();if(pf<0){g.translate(px+w,0);g.scale(-1,1)}else g.translate(px,0);g.drawImage(img,0,y0);
     TAILS[ph].forEach(([dx,dy],i)=>{R(dx-1,y0+dy,1,1,'#5e6079');R(dx,y0+dy-1,1,1,'#5e6079');R(dx,y0+dy,1,1,i===3?'#17121d':'#f1eee8')});g.restore();g.restore()}
   // --- oggetti in vista 3/4 (x,y = piede a terra) ---
   function tree34(x,y,r,orange){ell(x+2,y,r-2,2,'#00000030');R(x-1,y-7,3,7,'#5a3a28');R(x-1,y-7,1,7,'#6e4a34');
@@ -873,12 +912,16 @@ function walkGame(){
     hud:()=>'',
     get msg(){if(Math.abs(S.off)>HW&&!rec)return W_().off;if(msgT>0){if(msgK==='pee'){const L=W_().pee;return L[Math.min(peeN-1,L.length-1)].replace('{N}',peeN)}return W_()[msgK]}
       return poop?(coached?KEYNAME()+' · '+W_().pick:W_().pickFirst.replace('{KEY}',KEYNAME())):''},
-    text:()=>'',_s:()=>({S,P,poop,HW,LEASH,sq,py,LEN,peeN,strikes,spots,ten,snap}),
+    text:()=>'',_s:()=>({S,P,poop,HW,LEASH,sq,py,LEN,peeN,strikes,spots,ten,snap,VU}),
     down(){if(!poop)return;coached=true;poop.s.got=true;poop=null;flash('picked',80)},up(){},
-    update(t){if(msgT>0)msgT--;
+    update(t){if(msgT>0)msgT--;camStep(0.07);
       if(end>0){if(--end===0){walkResult={bags:bags(),tot:TREES,pee:peeN};
         say(T().walkOutro.map(([w,s])=>[w,s.replace('{BAGS}',walkResult.bags).replace('{TOT}',TREES).replace('{PEE}',peeN)]),finishMini)}return}
-      const up=keys.u||keys.l,dn=keys.d||keys.r;
+      const [ttx,tty]=tan(S.x),NX=-tty,NY=ttx;let lat=0;
+      if(keys.tl||keys.tr)lat=(keys.tr?1:0)-(keys.tl?1:0);
+      else{const kx=(keys.r?1:0)-(keys.l?1:0),ky=(keys.d?1:0)-(keys.u?1:0),dd=kx*NX+ky*NY;if(Math.abs(dd)>0.35)lat=Math.sign(dd)}
+      const up=lat<0,dn=lat>0,arw=(x,y)=>Math.abs(x)>Math.abs(y)?(x>0?'▶':'◀'):(y>0?'▼':'▲'),al=arw(-NX,-NY),ar=arw(NX,NY);
+      if($('bl').textContent!==al)$('bl').textContent=al;if($('br').textContent!==ar)$('br').textContent=ar;
       if(P.st==='trot'&&!rec){const s=spots.find(s=>!s.done&&s.x-S.x<70&&s.x-S.x>-6);
         if(s){P.sp=s;P.st='go';P.go=0;if(s.k!=='pee'&&s.k!=='post')flash(LUNGE(s.k)?s.k:'smell',LUNGE(s.k)?140:90);
           if(LUNGE(s.k))sq={x:s.x+6,y:s.y,t:120,flee:0,dog:s.k==='blackdog'}}}
@@ -914,59 +957,52 @@ function walkGame(){
       if(poop&&S.x>poop.x+60){poop=null;flash('missed',120)}
       if(S.x>=LEN&&!end&&P.st==='trot'){end=80;poop=null;flash('home',80)}
     },
-    draw(t){const cam=Math.round(S.x-90);
-      R(0,0,W,H,'#a3b1cf');
-      for(let x=0;x<W;x++){const wx=x+cam,h=hash(wx*3+1);
-        if(h%4===0)R(x,h%H,1,1,'#bcc8e0');if(h%6===0)R(x,(h*7)%H,1,1,'#8e9dbf');
-        if(wx>LEN+16)continue;const c=Math.round(py(wx));
-        R(x,c-HW-1,1,1,'#eef3fb');R(x,c-HW,1,2*HW+1,(wx>>3)%2?'#7a7590':'#827d98');R(x,c+HW+1,1,3,'#5a566e');R(x,c+HW+1,1,1,'#9a96ae');R(x,c+HW+4,1,1,'#00000025');
-        if(wx%8===0)R(x,c-HW,1,2*HW+1,'#6a6680');R(x,c,1,1,'#6a6680')}
+    draw(t){if(camX==null)camStep(1);
+      R(0,0,W,H,'#a3b1cf');g.drawImage(ground,Math.round(camX-gx0),Math.round(camY-gy0),W,H,0,0,W,H);
+      const SC=(u,v)=>{const q=TW(u,v);return[Math.round(q[0]-camX),Math.round(q[1]-camY)]};
+      const on=(x,y,m=60)=>x>-m&&x<W+m&&y>-m&&y<H+m+30,Z=[];
       // --- vista 3/4: prima il terreno piatto, poi tutto ciò che ha altezza ordinato per profondità (y del piede) ---
-      const vis=x=>x>-50&&x<W+50,Z=[];
-      for(const o of deco){const x=o.x-cam;if(!vis(x))continue;const bx=Math.round(x),by=Math.round(o.y);
+      for(const o of deco){const bx=Math.round(o.wx-camX),by=Math.round(o.wy-camY);if(!on(bx,by))continue;
         if(o.house){if(o.pool){const px2=bx+19,py2=by-9;R(px2-1,py2-1,15,9,'#e8e4dc');R(px2,py2,13,7,'#3aa0d8');R(px2,py2,13,1,'#2a7ab0');
             R(px2+2+((t>>4)&3),py2+2,3,1,'#9fe0ff');R(px2+7-((t>>4)&3),py2+4,3,1,'#9fe0ff')}
           Z.push([by,()=>house34(bx,by,t,o)])}
         else Z.push([by,()=>tree34(bx,by,10,o.orange)])}
-      {const x=palmX-cam;if(vis(x)){const px3=Math.round(x),py3=Math.round(py(palmX))-HW-16;ell(px3,py3,15,6,'#dfe7f5');ell(px3,py3,14,5,'#4a7a3a');
-        Z.push([py3,()=>palm34(px3,py3,t)])}}
-      for(const st of stains){const x=Math.round(st.x-cam);if(x>-10&&x<W+10){ell(x,Math.round(st.y),3,1,'#e8c94a');R(x-1,Math.round(st.y),2,1,'#f2dc7a')}}
-      for(const ax of arrows){const x=Math.round(ax-cam),y=Math.round(py(ax))+4;if(x<-20||x>W+20)continue;const c='#dfe6f4';
-        R(x-6,y,10,2,c);R(x+3,y-7,2,9,c);R(x+1,y-8,6,1,c);R(x+2,y-9,4,1,c);R(x+3,y-10,2,1,c)}
-      if(poop){const x=Math.round(poop.x-cam),y=Math.round(poop.y);R(x-1,y,3,1,'#5a3418');R(x,y-1,1,1,'#6b4020')}
-      for(const c of cars){const x=c.x-cam;if(vis(x))Z.push([Math.round(c.y),()=>car34(Math.round(x),Math.round(c.y),c.c)])}
-      // casa di Sofia: alla partenza e all'arrivo (il giro è un anello)
-      {const hx=LEN+30-cam;if(hx<W+60){const hy=Math.round(py(LEN))+6;Z.push([hy,()=>house34(Math.round(hx),hy,t,{lights:true,hue:0,home:true})])}}
-      {const hx=-16-cam;if(hx>-60){const hy=Math.round(py(-16))-HW-3;Z.push([hy,()=>house34(Math.round(hx),hy,t,{lights:true,hue:1,home:true})])}}
-      for(const sg of signs){const x=sg.x-cam;if(x<-100||x>W+20)continue;const yb=Math.round(py(sg.x))-HW-2;Z.push([yb,()=>plaque(x-4,yb-17,sg.n)])}
-      for(const s of spots){const x=s.x-cam;if(!vis(x))continue;const gx=Math.round(x),by=Math.round(s.y)-2;
-        if(s.k==='tree')Z.push([by,()=>tree34(gx-6,by,11,false)]);
-        else if(s.deco==='lamp')Z.push([by,()=>lamp34(gx-8,by)]);
-        else if(s.deco==='hydrant')Z.push([by,()=>hydrant34(gx-9,by)])}
-      if(sq&&!sq.dog){const x=Math.round(sq.x-cam),y=Math.round(sq.y),j=(t>>2)&1;Z.push([y,()=>{ell(x,y,3,1,'#00000030');
+      {const [px3,py3]=SC(VU[6]+12,88-HW-30);if(on(px3,py3)){ell(px3,py3,15,6,'#dfe7f5');ell(px3,py3,14,5,'#4a7a3a');Z.push([py3,()=>palm34(px3,py3,t)])}}
+      for(const st of stains){const [x,y]=SC(st.x,st.y);if(on(x,y,10)){ell(x,y,3,1,'#e8c94a');R(x-1,y,2,1,'#f2dc7a')}}
+      if(poop){const [x,y]=SC(poop.x,poop.y);R(x-1,y,3,1,'#5a3418');R(x,y-1,1,1,'#6b4020')}
+      for(const c of cars){const bx=Math.round(c.wx-camX),by=Math.round(c.wy-camY);if(on(bx,by))Z.push([by,()=>car34(bx,by,c.c)])}
+      // casa di Sofia: si parte e si torna qui (anello)
+      {const [hx,hy]=SC(-4,88+HW+30);if(on(hx,hy,80))Z.push([hy,()=>house34(hx,hy,t,{lights:true,hue:1,home:true})])}
+      for(const sg of signs){const [x,y]=SC(sg.x,88-HW-5);if(on(x,y,100))Z.push([y,()=>plaque(x-4,y-17,sg.n)])}
+      for(const s of spots){const [x,b]=SC(s.x-7,s.y);if(!on(x,b))continue;const by=b-2;
+        if(s.k==='tree')Z.push([by,()=>tree34(x,by,11,false)]);
+        else if(s.deco==='lamp')Z.push([by,()=>lamp34(x,by)]);
+        else if(s.deco==='hydrant')Z.push([by,()=>hydrant34(x,by)])}
+      const [ox,oy]=SC(S.x,sy()),[qx,qy]=SC(P.x,P.y);
+      if(sq&&!sq.dog){const [x,y]=SC(sq.x,sq.y),j=(t>>2)&1;Z.push([y,()=>{ell(x,y,3,1,'#00000030');
         R(x-1,y-3-j,4,3,'#a0602a');R(x+2,y-5-j,2,2,'#a0602a');R(x+3,y-5-j,1,1,'#160f22');R(x-3,y-7-j,2,5,'#c47a3a');R(x-4,y-8-j,2,2,'#c47a3a');R(x,y-1,1,1,'#7a4a20');R(x+2,y-1,1,1,'#7a4a20')}])}
-      if(sq&&sq.dog){const img=SPR.BD[sq.flee?((t>>2)&1):0],w=img.width,f=sq.flee?1:(P.x<sq.x?-1:1),x=Math.round(sq.x-cam-w/2),y=Math.round(sq.y)-img.height;
-        Z.push([Math.round(sq.y),()=>{ell(Math.round(sq.x-cam),Math.round(sq.y),9,1,'#00000040');g.save();if(f<0){g.translate(x+w,0);g.scale(-1,1)}else g.translate(x,0);g.drawImage(img,0,y);g.restore()}])}
-      const ox=S.x-cam,oy=sy();
-      if(P.st==='busy'&&P.sp&&(P.sp.k==='pee'||P.sp.k==='post')){const rx=Math.round(P.x-cam-P.f*7),ry=Math.round(P.y),k=Math.min(3,1+((55-P.busy)/14|0));
-        ell(rx,ry+1,k,1,'#e8c94a')}
-      Z.push([oy,()=>sofiaW(ox,oy,t)]);Z.push([P.y+0.5,()=>pongoW(P.x-cam,P.y,t)]);
+      if(sq&&sq.dog){const [dxs,dys]=SC(sq.x,sq.y),img=SPR.BD[sq.flee?((t>>2)&1):0],w=img.width,f=sq.flee?1:(qx<dxs?-1:1),x=Math.round(dxs-w/2),y=dys-img.height;
+        Z.push([dys,()=>{ell(dxs,dys,9,1,'#00000040');g.save();if(f<0){g.translate(x+w,0);g.scale(-1,1)}else g.translate(x,0);g.drawImage(img,0,y);g.restore()}])}
+      const peeing=P.st==='busy'&&P.sp&&(P.sp.k==='pee'||P.sp.k==='post'),[rx,ry]=SC(P.x-7,P.y);
+      if(peeing){const k=Math.min(3,1+((55-P.busy)/14|0));ell(rx,ry+1,k,1,'#e8c94a')}
+      const pl=P.st==='go'?ten:0,lean=Math.sign(qx-ox)*pl*1.6;
+      Z.push([oy,()=>sofiaW(ox+lean,oy,t)]);Z.push([qy+0.5,()=>pongoW(qx,qy,t)]);
       Z.sort((a,b)=>a[0]-b[0]);for(const z of Z)z[1]();
-      for(const p of dust)R(p.x-cam,p.y,1,1,'#f4f7ff');
-      if(P.st==='busy'&&P.sp&&(P.sp.k==='pee'||P.sp.k==='post')){const rx=Math.round(P.x-cam-P.f*7),ry=Math.round(P.y);for(let k=0;k<5;k++)if(((t>>1)+k)%2)R(rx-P.f*(k>>1),ry-5+k,1,1,'#ffd23a')}
-      {const pl=P.st==='go'?ten:0,hx=ox+(P.x>=S.x?4:-4)+Math.sign(P.x-S.x)*pl*1.6,hy=oy-8,cx=P.x-cam+P.f*3+yk.x,cy=P.y-10+yk.y,dd=Math.hypot(cx-hx,cy-hy),sag=Math.max(0,LEASH-dd)/3*(1-pl);
+      for(const d of dust){const [x,y]=SC(d.x,d.y);R(x,y,1,1,'#f4f7ff')}
+      if(peeing)for(let k=0;k<5;k++)if(((t>>1)+k)%2)R(rx-pf*(k>>1),ry-5+k,1,1,'#ffd23a');
+      {const hx=ox+lean+(qx>=ox?4:-4),hy=oy-8,cx=qx+pf*3+yk.x,cy=qy-10+yk.y,dd=Math.hypot(cx-hx,cy-hy),sag=Math.max(0,LEASH-dd)/3*(1-pl);
         const nx=-(cy-hy)/(dd||1),ny=(cx-hx)/(dd||1),col=pl>0.6?((t>>1)&1?'#ff5a66':'#e8404e'):'#c8303a';
         let px=hx,pyy=hy;for(let i=1;i<=10;i++){const k=i/10,vb=Math.sin(k*Math.PI)*Math.sin(t*1.3)*pl*1.3,
           x=hx+(cx-hx)*k+nx*vb,y=hy+(cy-hy)*k+Math.sin(k*Math.PI)*sag+ny*vb;line(px,pyy,x,y,col);if(pl>0.6)line(px,pyy+1,x,y+1,'#8a1a22');px=x;pyy=y}
         if(snap>3){const c2=snap&2?'#ffd77a':'#ff9a2a',o=snap>9?0:1;for(const [ax,ay,bx,by] of [[-3,-3,-6,-7],[3,-3,6,-7],[0,-4,0,-9]]){
           line(cx+ax*(1+o*0.3),cy+ay*(1+o*0.3)+1,cx+bx,cy+by+1,'#160f22');line(cx+ax*(1+o*0.3),cy+ay*(1+o*0.3),cx+bx,cy+by,c2)}}}
-      if(P.st==='go'&&sq&&sq.dog&&!sq.flee){if((t%28)<14){const x=Math.round(P.x-cam)-7,y=Math.round(P.y)-27;R(x-1,y-1,tw('WUFF')+2,7,'#f4ecdc');txt('WUFF',x,y,'#160f22')}}
-      else if(P.st==='go'&&(t>>3)&1){const x=Math.round(P.x-cam),y=Math.round(P.y)-24;R(x,y,1,3,'#ffd77a');R(x,y+4,1,1,'#ffd77a')}
+      if(P.st==='go'&&sq&&sq.dog&&!sq.flee){if((t%28)<14){const x=qx-7,y=qy-27;R(x-1,y-1,tw('WUFF')+2,7,'#f4ecdc');txt('WUFF',x,y,'#160f22')}}
+      else if(P.st==='go'&&(t>>3)&1){R(qx,qy-24,1,3,'#ffd77a');R(qx,qy-20,1,1,'#ffd77a')}
       // fuori strada: barra che si svuota sopra Sofia
-      if(offT>0&&!rec){const bx=Math.round(ox)-8,by=Math.round(oy)-36,k=Math.min(1,offT/50);
+      if(offT>0&&!rec){const bx=ox-8,by=oy-36,k=Math.min(1,offT/50);
         R(bx-1,by-1,18,4,'#160f22');R(bx,by,16,2,'#4a3040');R(bx,by,Math.round(16*k),2,(t>>2)&1?'#ff5a5a':'#c8303a')}
       // sacchetto da raccogliere: freccia che rimbalza
-      if(poop){const x=Math.round(poop.x-cam),y=Math.round(poop.y)-12+((t>>3)&1);ICON(['xxx','.x.'],x-1,y+5,'#ffd77a');ICON(BAG,x-2,y-2,'#3fa34d');
+      if(poop){const [x,yb]=SC(poop.x,poop.y),y=yb-12+((t>>3)&1);ICON(['xxx','.x.'],x-1,y+5,'#ffd77a');ICON(BAG,x-2,y-2,'#3fa34d');
         const kn=KEYNAME().toUpperCase(),kw=tw(kn)+4;R(x-(kw>>1)-1,y-12,kw+2,9,'#160f22');R(x-(kw>>1),y-11,kw,7,'#f4ecdc');txt(kn,x-(kw>>1)+2,y-10,'#160f22')}
       // minimappa: cartina di carta, tratto fatto in rosa, casa = partenza e arrivo
       const mx=W-MW-7,my=16,f=Math.min(1,S.x/LEN);
@@ -1030,7 +1066,7 @@ function applyLang(){const u=U();document.documentElement.lang=lang;document.tit
   document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));hud()}
 function setLang(l){lang=l;localStorage.setItem('ds-lang',l);applyLang();
   if(mode==='pz'&&active!=null){const p=C(active);$('pzt').textContent=p.title;$('pzb').textContent=p.body}}
-function openMenu(){if(!(mode==='play'||mode==='dog'||mode==='mini'))return;prevMode=mode;keys.l=keys.r=keys.u=keys.d=false;
+function openMenu(){if(!(mode==='play'||mode==='dog'||mode==='mini'))return;prevMode=mode;keys.l=keys.r=keys.u=keys.d=keys.tl=keys.tr=false;
   if(mini)mini.up();applyLang();$('t_restart').hidden=false;$('title').classList.remove('reveal');$('title').hidden=false;setMode('pause')}
 function closeMenu(){$('title').hidden=true;$('title').classList.remove('reveal');$('hud').hidden=false;
   if(!started){started=true;setMode('play');hud();say(T().intro);return}
@@ -1145,8 +1181,8 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.ke
   else if(k===' '||k==='enter'||k==='e'||k==='z'){e.preventDefault();if(!e.repeat)action()}});
 addEventListener('keyup',e=>{const k=e.key.toLowerCase();if(k==='arrowup'||k==='w')keys.u=false;if(k==='arrowdown'||k==='s')keys.d=false;if(k==='arrowleft'||k==='a')keys.l=false;if(k==='arrowright'||k==='d')keys.r=false;
   if(mode==='mini'&&mini&&(k===' '||k==='enter'||k==='e'||k==='z'))mini.up()});
-function hold(id,key){const b=$(id);b.addEventListener('pointerdown',e=>{e.stopPropagation();keys[key]=true});
-  for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>keys[key]=false)}
+function hold(id,key){const b=$(id);b.addEventListener('pointerdown',e=>{e.stopPropagation();keys[key]=true;keys['t'+key]=true});
+  for(const ev of ['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>{keys[key]=false;keys['t'+key]=false})}
 hold('bl','l');hold('br','r');
 $('ba').addEventListener('pointerdown',e=>{e.stopPropagation();action()});
 stage.addEventListener('pointerdown',e=>{
