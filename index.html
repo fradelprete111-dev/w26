@@ -89,7 +89,20 @@
   #xm{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
   #xm h1{margin:0;font-weight:normal;font-size:calc(var(--s)*26px);line-height:.9;color:#ffd77a;
     text-shadow:0 calc(var(--s)*1px) 0 #7a2a2a,0 calc(var(--s)*2px) 0 #000;animation:pop 1.4s cubic-bezier(.2,1.5,.4,1) both,glow 2.4s 1.4s ease-in-out infinite}
-  #xm .bt{pointer-events:auto;margin-top:calc(var(--s)*12px);animation:fadeup 1s 3s both}
+  #xm .bt{pointer-events:auto}
+  #xm_btns{position:absolute;bottom:calc(var(--s)*10px);left:0;right:0;display:flex;justify-content:center;gap:calc(var(--s)*6px);opacity:0}
+  #xm.go #xm_btns{animation:fadeup .8s 6.4s both}
+  #xm_love{position:absolute;left:50%;top:74%;font-size:calc(var(--s)*15px);color:#ff7aa8;white-space:nowrap;opacity:0;
+    text-shadow:0 calc(var(--s)*1px) 0 #000,0 0 calc(var(--s)*6px) #ff3d7a;transform-origin:50% 100%;transform:translate(-50%,-50%)}
+  #xm.go #xm_love{animation:love 3.4s 2.2s both}
+  @keyframes love{0%{transform:translate(calc(-50% + var(--s)*-95px),calc(-50% + var(--s)*0px)) scale(1,1);opacity:0}3%{transform:translate(calc(-50% + var(--s)*-95px),calc(-50% + var(--s)*0px)) scale(1.25,0.75);opacity:1}9%{transform:translate(calc(-50% + var(--s)*-79px),calc(-50% + var(--s)*-28px)) scale(0.82,1.22)}15%{transform:translate(calc(-50% + var(--s)*-63px),calc(-50% + var(--s)*0px)) scale(1.3,0.7)}18%{transform:translate(calc(-50% + var(--s)*-63px),calc(-50% + var(--s)*0px)) scale(1,1)}21%{transform:translate(calc(-50% + var(--s)*-63px),calc(-50% + var(--s)*0px)) scale(1.15,0.85)}26%{transform:translate(calc(-50% + var(--s)*-47px),calc(-50% + var(--s)*-26px)) scale(0.85,1.2)}31%{transform:translate(calc(-50% + var(--s)*-31px),calc(-50% + var(--s)*0px)) scale(1.3,0.7)}34%{transform:translate(calc(-50% + var(--s)*-31px),calc(-50% + var(--s)*0px)) scale(1,1)}37%{transform:translate(calc(-50% + var(--s)*-31px),calc(-50% + var(--s)*0px)) scale(1.2,0.8)}43%{transform:translate(calc(-50% + var(--s)*-15px),calc(-50% + var(--s)*-34px)) scale(0.82,1.25)}49%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(1.4,0.62)}53%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(0.94,1.1)}57%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(1,1)}63%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(1.15,1.15)}67%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(1,1)}72%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(1.15,1.15)}76%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(1,1)}84%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(1.3,1.3);opacity:1}100%{transform:translate(calc(-50% + var(--s)*0px),calc(-50% + var(--s)*0px)) scale(9,9);opacity:0}}
+  #xm_kiss{position:absolute;left:50%;top:77%;width:calc(var(--s)*39px);height:calc(var(--s)*33px);image-rendering:pixelated;opacity:0;transform:translate(-50%,-50%) scale(3)}
+  #xm.go #xm_kiss{animation:kiss .55s 5.55s both,hbeat 1.2s 6.2s infinite}
+  @keyframes kiss{0%{opacity:0;transform:translate(-50%,-50%) scale(3.2)}55%{opacity:1;transform:translate(-50%,-50%) scale(.85)}
+    78%{transform:translate(-50%,-50%) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  @keyframes hbeat{0%,40%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}24%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+  .xh{position:absolute;color:#ff5a8a;text-shadow:0 calc(var(--s)*1px) 0 #000;animation:rise 2.6s ease-out forwards;pointer-events:none}
+  @keyframes rise{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--s)*-60px)) scale(1.2)}}
   #xm p{margin:calc(var(--s)*5px) 0 0;font-size:calc(var(--s)*9px);color:#f59ab9;text-shadow:0 calc(var(--s)*1px) 0 #000;animation:fadeup 1s 1.4s both}
   #gtap{left:0;right:0;bottom:calc(var(--s)*10px);text-align:center;font-size:calc(var(--s)*12px);color:#ffd77a;
     text-shadow:0 calc(var(--s)*1px) 0 #5a0e16;pointer-events:none;animation:blink 1.1s steps(2) infinite}
@@ -129,7 +142,8 @@
   <div id="mn" class="px box panel" hidden></div>
   <div id="tut" class="px box panel" hidden></div>
   <div id="gtap" class="px"></div>
-  <div id="xm" class="px" hidden><h1>Merry Christmas</h1><p id="xm_p"></p><button class="bt gold" id="xm_go" hidden></button></div>
+  <div id="xm" class="px" hidden><h1>Merry Christmas</h1><p id="xm_p"></p><div id="xm_love"></div><canvas id="xm_kiss" width="13" height="11"></canvas>
+    <div id="xm_btns"><button class="bt gold" id="xm_go" hidden></button><button class="bt" id="xm_home"></button></div></div>
   <div id="title" class="px" hidden>
     <h1 id="t_h1"></h1><p id="t_sub"></p>
     <div class="mrow"><button class="bt gold" id="t_play"></button><button class="bt" id="t_ch2"></button><button class="bt" id="t_restart" hidden></button></div>
@@ -155,7 +169,7 @@ it:{
     key:'[Spazio]',dig:'scava',sniff:'fiuta la neve',found:'Trovata: ',nothing:'Niente... solo neve.',letters:'Lettere',menu:'Menu',
     try:'Prova',back:'◀ Torna al mercatino',confirm:'Francesco conferma ✓',reveal:'Scopri il piatto',enjoy:'Buon appetito ›',
     close:'Chiudi',ch2:'Capitolo 2 — a casa, con Pongo.',ch2go:'Capitolo 2 ▸',tonight:'Il menu di stasera',help:'Aiuto: ',answer:'risposta',
-    rotate:'Gira il telefono ↻',open:'tocca per aprire',tag:'PER SOFIA',menuDate:'Wien · 23 dicembre 2026',xfrom:'da Francesco e Pongo',
+    rotate:'Gira il telefono ↻',open:'tocca per aprire',tag:'PER SOFIA',menuDate:'Wien · 23 dicembre 2026',xfrom:'da Francesco e Pongo',love:'Ti amo',home:'Torna all\'inizio',
     pour:{hud:'Tazze',start:'Tieni premuto per versare. Molla prima della riga d\'oro.',perfect:'Perfetta!',all:'Tutte piene!',
       over:'Trabocca! Tazza persa.',low:'Troppo poco. Tazza rifiutata.',high:'Troppo piena. Tazza rifiutata.'},
     maroni:{hud:'Sacchetti',start:'Tocca le castagne quando si aprono, dorate.',perfect:'Perfetta! Un verso.',all:'Quattro versi!',
@@ -220,7 +234,7 @@ en:{
     key:'[Space]',dig:'dig',sniff:'sniff the snow',found:'Found: ',nothing:'Nothing... just snow.',letters:'Letters',menu:'Menu',
     try:'Try',back:'◀ Back to the market',confirm:'Francesco confirms ✓',reveal:'Reveal the dish',enjoy:'Enjoy ›',
     close:'Close',ch2:'Chapter 2 — at home, with Pongo.',ch2go:'Chapter 2 ▸',tonight:'Tonight\'s menu',help:'Hint: ',answer:'answer',
-    rotate:'Rotate your phone ↻',open:'tap to open',tag:'FOR SOFIA',menuDate:'Wien · 23 December 2026',xfrom:'from Francesco and Pongo',
+    rotate:'Rotate your phone ↻',open:'tap to open',tag:'FOR SOFIA',menuDate:'Wien · 23 December 2026',xfrom:'from Francesco and Pongo',love:'I love you',home:'Back to the start',
     pour:{hud:'Mugs',start:'Hold to pour. Let go before the golden line.',perfect:'Perfect!',all:'All full!',
       over:'It overflows! Mug lost.',low:'Too little. Mug rejected.',high:'Too full. Mug rejected.'},
     maroni:{hud:'Bags',start:'Tap the chestnuts when they open up, golden.',perfect:'Perfect! A verse.',all:'Four verses!',
@@ -285,7 +299,7 @@ es:{
     key:'[Espacio]',dig:'excava',sniff:'olfatea la nieve',found:'Encontrada: ',nothing:'Nada... solo nieve.',letters:'Letras',menu:'Menú',
     try:'Probar',back:'◀ Volver al mercadillo',confirm:'Francesco confirma ✓',reveal:'Descubre el plato',enjoy:'Buen provecho ›',
     close:'Cerrar',ch2:'Capítulo 2 — en casa, con Pongo.',ch2go:'Capítulo 2 ▸',tonight:'El menú de esta noche',help:'Pista: ',answer:'respuesta',
-    rotate:'Gira el móvil ↻',open:'toca para abrir',tag:'PARA SOFIA',menuDate:'Viena · 23 de diciembre de 2026',xfrom:'de Francesco y Pongo',
+    rotate:'Gira el móvil ↻',open:'toca para abrir',tag:'PARA SOFIA',menuDate:'Viena · 23 de diciembre de 2026',xfrom:'de Francesco y Pongo',love:'Te amo',home:'Volver al inicio',
     pour:{hud:'Tazas',start:'Mantén pulsado para servir. Suelta antes de la raya dorada.',perfect:'¡Perfecta!',all:'¡Todas llenas!',
       over:'¡Se desborda! Taza perdida.',low:'Demasiado poco. Taza rechazada.',high:'Demasiado llena. Taza rechazada.'},
     maroni:{hud:'Cucuruchos',start:'Toca las castañas cuando se abran, doradas.',perfect:'¡Perfecta! Un verso.',all:'¡Cuatro versos!',
@@ -1019,10 +1033,19 @@ function walkGame(){
       for(let i=0;i<TREES;i++){const x=6+3*9+4+i*7;ICON(i<nb?BAG:BAGO,x,6,i<nb?'#3fa34d':'#6a6680')}
       {const x=6+3*9+4+TREES*7+3;ICON(['.x.','.x.','xxx','xxx','.x.'],x,6,'#ffd23a');txt(String(peeN),x+5,7,'#ffd23a')}
     }}}
-let xmNext=false;
+let xmNext=false,xmTok=0;
+// il "Ti amo" arriva sullo schermo e lascia un cuore pixel
+{const c=$('xm_kiss').getContext('2d');['..xxx...xxx..','.xxxxx.xxxxx.','xxxxxxxxxxxxx','xxxxxxxxxxxxx','xxxxxxxxxxxxx','.xxxxxxxxxxx.','..xxxxxxxxx..','...xxxxxxx...','....xxxxx....','.....xxx.....','......x......'].forEach((r,y)=>{
+  for(let x=0;x<r.length;x++)if(r[x]==='x'){c.fillStyle=(y>=1&&y<=3&&x>=1&&x<=3&&!(y===1&&x===1))?'#ffb3c4':(x+y>=13||y>=7)?'#b81a3c':'#e2264a';c.fillRect(x,y,1,1)}})}
+function smack(){tone(392,0,0.09,0.07,'sine');tone(523,0.08,0.09,0.07,'sine');tone(784,0.16,0.22,0.06,'sine');burst(W/2,96,30,'#ff5a8a')}
 function showXmas(next){mini=null;queue=[];cur=null;for(const id of ['pz','rv','mn','dlg','title','hud'])$(id).hidden=true;
   xmNext=!!next;$('xm_go').textContent=U().ch2go;$('xm_go').hidden=!xmNext;
-  $('xm_p').textContent=U().xfrom;$('xm').hidden=false;setMode('xmas');fanfare();
+  $('xm_p').textContent=U().xfrom;$('xm_love').textContent=U().love;$('xm_home').textContent=U().home;
+  const xm=$('xm');xm.querySelectorAll('.xh').forEach(e=>e.remove());xm.classList.remove('go');xm.hidden=false;void xm.offsetWidth;xm.classList.add('go');
+  setMode('xmas');fanfare();const tok=++xmTok;
+  setTimeout(()=>{if(xmTok!==tok||mode!=='xmas')return;for(let i=0;i<9;i++){const h=el('span','xh','♥');h.style.left=(30+Math.random()*40)+'%';h.style.top=(70+Math.random()*12)+'%';
+    h.style.fontSize='calc(var(--s)*'+(6+Math.random()*7|0)+'px)';h.style.animationDelay=(Math.random()*2.4).toFixed(2)+'s';xm.append(h)}},2400);
+  setTimeout(()=>{if(xmTok!==tok||mode!=='xmas')return;smack()},5650);
   setTimeout(()=>{burst(W/2,40,44,'#ffd77a');burst(W/2-80,55,30);burst(W/2+80,50,30)},500)}
 function startWalk(){xmNext=false;$('xm').hidden=true;$('hud').hidden=false;startMini(walkGame(),showXmas);say(T().walkIntro,showTut)}
 const KEYNAME=()=>TOUCH?'A':U().key.replace(/[\[\]]/g,'');
@@ -1087,11 +1110,13 @@ function devJump(i,part){$('title').hidden=true;$('hud').hidden=false;started=tr
   else say(T().outro,()=>showMenu(true))}
 if(DEV){$('t_dev').hidden=false;for(const [lbl,i,p] of DEVJUMPS){const b=el('button','bt',lbl);b.onclick=()=>devJump(i,p);$('t_devbtns').append(b)}}
 $('xm_go').onclick=startWalk;
+$('xm_home').onclick=()=>{sessionStorage.setItem('ds-home','1');location.reload()};
 $('t_ch2').onclick=()=>{$('title').hidden=true;$('title').classList.remove('reveal');$('hud').hidden=false;started=true;
   mini=null;dogDone=null;queue=[];cur=null;onDone=null;for(const id of ['pz','rv','mn','dlg'])$(id).hidden=true;startWalk()};$('t_play').onclick=closeMenu;$('t_restart').onclick=()=>location.reload();
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 $('pb').addEventListener('pointerdown',e=>{e.stopPropagation();openMenu()});
 applyLang();
+if(sessionStorage.getItem('ds-home')){sessionStorage.removeItem('ds-home');setTimeout(openGift,50)}
 
 // =====================================================================
 //  APERTURA: pacco regalo -> fuochi d'artificio -> titolo
